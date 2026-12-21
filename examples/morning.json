@@ -1,0 +1,18 @@
+{
+  "layout": "full",
+  "font": "Great Vibes",
+  "size": 136,
+  "text_y": 0.45,
+  "length": 11,
+  "seed": 4,
+  "shots": [
+    {"at": 0, "src": "media/dawn.png", "from": [0.5, 0.5, 1.0], "to": [0.55, 0.5, 1.12], "fx": "dust"},
+    {"at": 3.5, "src": "media/day.png", "from": [0.45, 0.5, 1.12], "to": [0.4, 0.5, 1.0], "fx": "petals"},
+    {"at": 7, "src": "media/dusk.png", "from": [0.5, 0.5, 1.0], "to": [0.5, 0.52, 1.12], "fx": "embers"}
+  ],
+  "lines": [
+    {"at": 0.5, "until": 3.5, "rows": ["The *morning*", "keeps no list"]},
+    {"at": 3.8, "until": 7, "rows": ["of what you", "did not *finish.*"]},
+    {"at": 7.3, "until": 10.6, "rows": ["It only opens", "the *window.*"]}
+  ]
+}

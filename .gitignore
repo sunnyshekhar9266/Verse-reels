@@ -1,0 +1,5 @@
+__pycache__/
+*.mp4
+*.part.mp4
+examples/media/
+sheet.jpg
