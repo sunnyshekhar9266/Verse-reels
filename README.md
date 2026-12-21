@@ -24,7 +24,22 @@ pip install -r requirements.txt
 
 The example uses the free font [Great Vibes](https://fonts.google.com/specimen/Great+Vibes). Download and install it first, or set `font` to one you already have. If a font is missing, the script warns you and uses another one.
 
-## Try the example
+## Quick start
+
+No config and no pictures needed. Separate lines with `/` and put `*stars*` around gold words:
+
+```bash
+python3 scripts/quick.py "The day lets go / and the *sky* stays" --style sunset -o reel.mp4
+```
+
+![The six ready-made styles](examples/styles.jpg)
+
+- **Styles:** `sunset`, `night`, `snow`, `rain`, `rose`, `ember`
+- **Your own pictures or clips:** add them after the text: `quick.py "Line one / Line two" photo1.jpg photo2.jpg --style rain`
+- **Quick look first:** add `--sheet` to save a preview picture instead of a video
+- **Fine-tune later:** add `--save-config my-reel.json` when using your own media, then edit that file and run `reel.py`
+
+## Full control with a config
 
 ```bash
 python3 examples/make_media.py
@@ -73,11 +88,12 @@ Media paths are relative to the config file. The config is checked before render
 ```bash
 python3 tests/test_render.py
 python3 tests/test_config.py
+python3 tests/test_quick.py
 ```
 
 ## Contributing
 
-Bug reports, new effects and new examples are welcome. Open an issue first for bigger changes, and run both tests before sending a pull request. Only add media you have the right to share.
+Bug reports, new effects and new examples are welcome. Open an issue first for bigger changes, and run the tests before sending a pull request. Only add media you have the right to share.
 
 ## Licence
 
