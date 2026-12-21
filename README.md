@@ -22,7 +22,7 @@ brew install ffmpeg cairo
 pip install -r requirements.txt
 ```
 
-The example uses the free font [Great Vibes](https://fonts.google.com/specimen/Great+Vibes). Download and install it first, or set `font` to one you already have. A missing font is replaced without a warning.
+The example uses the free font [Great Vibes](https://fonts.google.com/specimen/Great+Vibes). Download and install it first, or set `font` to one you already have. If a font is missing, the script warns you and uses another one.
 
 ## Try the example
 
@@ -32,9 +32,13 @@ python3 scripts/reel.py examples/morning.json --sheet sheet.jpg   # quick previe
 python3 scripts/reel.py examples/morning.json morning.mp4         # full video
 ```
 
+There is a second example, `examples/snowfall.json`, with the square layout, snow and the night look:
+
+![Frames from the snowfall example](examples/preview-snowfall.jpg)
+
 ## Config
 
-Media paths are relative to the config file.
+Media paths are relative to the config file. The config is checked before rendering, and mistakes such as a missing file or a misspelled effect are listed in plain words.
 
 | Key | Meaning |
 |---|---|
@@ -68,7 +72,12 @@ Media paths are relative to the config file.
 
 ```bash
 python3 tests/test_render.py
+python3 tests/test_config.py
 ```
+
+## Contributing
+
+Bug reports, new effects and new examples are welcome. Open an issue first for bigger changes, and run both tests before sending a pull request. Only add media you have the right to share.
 
 ## Licence
 

@@ -1,0 +1,16 @@
+{
+  "layout": "square",
+  "font": "Great Vibes",
+  "size": 130,
+  "text_y": 0.5,
+  "length": 9,
+  "seed": 11,
+  "shots": [
+    {"at": 0, "src": "media/day.png", "from": [0.5, 0.55, 1.0], "to": [0.45, 0.5, 1.15], "fx": "snow", "look": "night"},
+    {"at": 4.5, "src": "media/dusk.png", "from": [0.5, 0.5, 1.15], "to": [0.5, 0.52, 1.0], "fx": "snow", "look": "cold", "amount": 0.6}
+  ],
+  "lines": [
+    {"at": 0.5, "until": 4.4, "rows": ["Snow never *hurries*"]},
+    {"at": 4.8, "until": 8.6, "rows": ["and still covers", "the whole *hill.*"]}
+  ]
+}

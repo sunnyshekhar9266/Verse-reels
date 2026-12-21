@@ -4,7 +4,15 @@ See README.md for the config format. Output is silent 1080x1920, 30 fps, H.264."
 import cv2,numpy as np,cairocffi as C,random,subprocess,sys,os,json
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1);W,H,FPS,XF=1080,1920,30,.34
-CF=json.load(open(sys.argv[1],encoding='utf-8'));BASE=os.path.dirname(os.path.abspath(sys.argv[1]))
+if len(sys.argv)<3 or (sys.argv[2]=='--sheet' and len(sys.argv)<4):sys.exit('Usage: reel.py config.json out.mp4 | reel.py config.json --sheet sheet.jpg')
+try:CF=json.load(open(sys.argv[1],encoding='utf-8'))
+except (OSError,ValueError) as e:sys.exit(f'Cannot read the config: {e}')
+BASE=os.path.dirname(os.path.abspath(sys.argv[1]))
+if __name__=='__main__':
+    from check_config import problems,font_missing
+    bad=problems(CF,BASE)
+    if bad:sys.exit('Please fix the config:\n'+'\n'.join('  - '+m for m in bad))
+    if font_missing(CF.get('font','Great Vibes')):print(f"Warning: font \"{CF.get('font','Great Vibes')}\" is not installed, so another font will be used.",file=sys.stderr)
 QW,QH,Y0={'square':(1080,1080,400),'full':(1080,1920,0),'tall':(1080,1350,270),'wide':(1080,860,500)}[CF.get('layout','square')]
 T=float(CF['length']);S=CF['shots'];path=lambda p:p if os.path.isabs(p) else os.path.join(BASE,p)
 ss=lambda a,b,t:(lambda z:z*z*(3-2*z))(min(1,max(0,(t-a)/(b-a))))
